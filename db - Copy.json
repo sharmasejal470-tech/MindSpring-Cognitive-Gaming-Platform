@@ -1,0 +1,271 @@
+{
+  "sessions": [
+    {
+      "sessionId": "MS-1793113607940",
+      "name": "Sarla devi",
+      "subjectId": "Sarla devi",
+      "nickname": "Sarla devi",
+      "mobile": "9317512596",
+      "phone": "9317512596",
+      "age": 71,
+      "gender": "Female",
+      "lang": "en-US",
+      "pin": "7171",
+      "caregiverName": "Sejal",
+      "familyCues": "daughter",
+      "notes": "",
+      "morningMed": "",
+      "afternoonRoutine": "",
+      "eveningMed": "",
+      "timestamp": "2026-10-27T15:06:47.940Z",
+      "summary": {
+        "shoppingTaskMax": 2,
+        "gridPuzzleMax": 2,
+        "gridPuzzleMoves": 11,
+        "gridPuzzleIncorrect": 0,
+        "gridPuzzleDuration": 71476
+      },
+      "trials": {
+        "digitSpan": [],
+        "memoryrecall": [],
+        "spatialspan": [],
+        "cardmatch": [],
+        "oddoneout": [],
+        "soundrecall": [],
+        "cookinggame": [],
+        "shoppingtask": [
+          {
+            "level": 1,
+            "targetCount": 2,
+            "expectedCost": 130,
+            "actualCost": 130,
+            "budget": 160,
+            "errors": 0,
+            "accuracyPct": 100,
+            "correct": true,
+            "duration": 11649
+          },
+          {
+            "level": 2,
+            "targetCount": 3,
+            "expectedCost": 280,
+            "actualCost": 280,
+            "budget": 300,
+            "errors": 0,
+            "accuracyPct": 100,
+            "correct": true,
+            "duration": 33875
+          },
+          {
+            "level": 3,
+            "targetCount": 4,
+            "expectedCost": 375,
+            "actualCost": 575,
+            "budget": 395,
+            "errors": 1,
+            "accuracyPct": 0,
+            "correct": false,
+            "duration": 49409
+          },
+          {
+            "level": 3,
+            "targetCount": 4,
+            "expectedCost": 375,
+            "actualCost": 0,
+            "budget": 395,
+            "errors": 2,
+            "accuracyPct": 0,
+            "correct": false,
+            "duration": 219762
+          }
+        ],
+        "tablepreptask": [],
+        "gridpuzzle": [
+          {
+            "level": 1,
+            "gridSize": "2×2",
+            "moves": 2,
+            "hintsUsed": 0,
+            "accuracyPct": 100,
+            "duration": 33235,
+            "correct": true
+          },
+          {
+            "level": 2,
+            "gridSize": "3×3",
+            "moves": 9,
+            "hintsUsed": 0,
+            "accuracyPct": 100,
+            "duration": 38241,
+            "correct": true
+          }
+        ]
+      }
+    },
+    {
+      "afternoonRoutine": "",
+      "age": 50,
+      "caregiverName": "Ritisha dass",
+      "eveningMed": "",
+      "familyCues": "Daughter",
+      "gender": "Female",
+      "lang": "hi-IN",
+      "mobile": "7876269990",
+      "morningMed": "",
+      "name": "Pooja dass",
+      "nickname": "Pooja dass",
+      "notes": "",
+      "phone": "7876269990",
+      "pin": "1986",
+      "sessionId": "MS-1793113306633",
+      "subjectId": "Pooja dass",
+      "summary": {
+        "gridPuzzleMax": 2,
+        "gridPuzzleMoves": 16,
+        "gridPuzzleIncorrect": 0,
+        "gridPuzzleDuration": 87034
+      },
+      "timestamp": "2026-10-27T15:01:46.633Z",
+      "trials": {
+        "cardmatch": [],
+        "cookinggame": [],
+        "digitSpan": [],
+        "gridpuzzle": [
+          {
+            "level": 1,
+            "gridSize": "2×2",
+            "moves": 3,
+            "hintsUsed": 0,
+            "accuracyPct": 100,
+            "duration": 28122,
+            "correct": true
+          },
+          {
+            "level": 2,
+            "gridSize": "3×3",
+            "moves": 13,
+            "hintsUsed": 0,
+            "accuracyPct": 69,
+            "duration": 58912,
+            "correct": true
+          }
+        ],
+        "memoryrecall": [],
+        "oddoneout": [],
+        "shoppingtask": [],
+        "soundrecall": [],
+        "spatialspan": [],
+        "tablepreptask": []
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "sessionId": "MS-1793113607940",
+      "name": "Sarla devi",
+      "subjectId": "Sarla devi",
+      "nickname": "Sarla devi",
+      "mobile": "9317512596",
+      "phone": "9317512596",
+      "age": 71,
+      "gender": "Female",
+      "lang": "en-US",
+      "pin": "7171",
+      "caregiverName": "Sejal",
+      "familyCues": "daughter",
+      "notes": "",
+      "morningMed": "",
+      "afternoonRoutine": "",
+      "eveningMed": "",
+      "timestamp": "2026-10-27T15:06:47.940Z",
+      "summary": {},
+      "trials": {
+        "digitSpan": [],
+        "memoryrecall": [],
+        "spatialspan": [],
+        "cardmatch": [],
+        "oddoneout": [],
+        "soundrecall": [],
+        "cookinggame": [],
+        "shoppingtask": [],
+        "tablepreptask": [],
+        "gridpuzzle": []
+      }
+    },
+    {
+      "sessionId": "MS-1793113306633",
+      "name": "Pooja dass",
+      "subjectId": "Pooja dass",
+      "nickname": "Pooja dass",
+      "mobile": "7876269990",
+      "phone": "7876269990",
+      "age": 50,
+      "gender": "Female",
+      "lang": "hi-IN",
+      "pin": "1986",
+      "caregiverName": "Ritisha dass",
+      "familyCues": "Daughter",
+      "notes": "",
+      "morningMed": "",
+      "afternoonRoutine": "",
+      "eveningMed": "",
+      "timestamp": "2026-10-27T15:01:46.633Z",
+      "summary": {},
+      "trials": {
+        "digitSpan": [],
+        "memoryrecall": [],
+        "spatialspan": [],
+        "cardmatch": [],
+        "oddoneout": [],
+        "soundrecall": [],
+        "cookinggame": [],
+        "shoppingtask": [],
+        "tablepreptask": [],
+        "gridpuzzle": []
+      }
+    },
+    {
+      "sessionId": "MS-1788854960052",
+      "name": "Grandma Santosh",
+      "subjectId": "Grandma Santosh",
+      "nickname": "Grandma Santosh",
+      "mobile": "9876543210",
+      "phone": "9876543210",
+      "age": 74,
+      "gender": "Female",
+      "lang": "hi-IN",
+      "pin": "1952",
+      "caregiverName": "Pooja Dass",
+      "familyCues": "Daughter-in-law",
+      "morningMed": "9:00 AM: Vitamins",
+      "afternoonRoutine": "4:00 PM: BP",
+      "eveningMed": "9:00 PM: Diabetes",
+      "notes": "Baseline memory check",
+      "timestamp": "2026-09-08T08:09:20.052Z"
+    },
+    {
+      "sessionId": "MS-1788112883939",
+      "name": "Ram Sharma",
+      "subjectId": "Ram Sharma",
+      "nickname": "Ram Sharma",
+      "mobile": "9812345678",
+      "phone": "9812345678",
+      "age": 70,
+      "gender": "Male",
+      "lang": "en",
+      "pin": "1952",
+      "caregiverName": "Staff Caregiver",
+      "familyCues": "Family Care Team",
+      "morningMed": "",
+      "afternoonRoutine": "",
+      "eveningMed": "",
+      "notes": "",
+      "timestamp": "2026-08-30T18:01:23.939Z"
+    }
+  ],
+  "deleted_profiles": [
+    "ms-1789752898813",
+    "ms1789752898813",
+    "akshaya"
+  ]
+}

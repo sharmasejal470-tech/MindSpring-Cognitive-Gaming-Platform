@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.env
+.env.*
+.DS_Store
+scratch/
+.system_generated/
+*.db
+*.sqlite
+*.sqlite3
+*.corrupt-*
+mindspring_local.db*

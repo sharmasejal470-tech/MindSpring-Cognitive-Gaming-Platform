@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cognitive Assessment & Gaming Platform</title>
+
+  <!-- Google Fonts for premium typography -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=12">
+
+</head>
+
+<body>
+
+  <!-- Main Application Wrapper -->
+
+  <div id="app-container">
+
+    
+
+    <!-- Top Header Bar -->
+
+    <header class="app-header">
+
+      <div class="header-logo-section">
+
+        <div class="logo-icon">🧠</div>
+
+        <h1 data-translate="header-title">MindSpring</h1>
+
+      </div>
+
+      
+
+      <!-- Current Subject Info Bar -->
+
+      <div id="header-subject-info" class="subject-info-bar hidden">
+
+        <span class="info-label" data-translate="active-subject">Active Patient:</span>
+
+        <span id="header-subject-display" class="info-value">None</span>
+
+        <button id="btn-edit-profile" class="btn-text" style="color: var(--secondary); margin-left: 8px; font-weight: 600;" title="Edit patient profile details">✏️ Edit Profile</button>
+
+        <button id="btn-change-subject" class="btn-text" title="Switch Patient Profile" data-translate="change-btn">Change</button>
+
+      </div>
+
+
+
+      <!-- Main Navigation Menu -->
+
+      <nav class="app-nav">
+
+        <button id="nav-btn-home" class="nav-btn active-nav">
+
+          <span class="nav-icon">🎮</span> <span data-translate="nav-games">Games</span>
+
+        </button>
+
+        <button id="nav-btn-dashboard" class="nav-btn">
+
+          <span class="nav-icon">📊</span> <span data-translate="nav-dashboard">Dashboard</span>
+
+        </button>
+
+        <button id="nav-btn-voice" class="nav-btn">
+
+          <span class="nav-icon">🎙️</span> <span data-translate="nav-voice">Voice Assistant</span>
+
+        </button>
+
+      </nav>
+
+
+
+      <!-- Theme, Music, and Language Controls -->
+
+      <div class="header-controls" style="display: flex; align-items: center; gap: 10px; margin-left: auto;">
+
+        <span id="server-status-indicator" title="Server connection status" style="display: inline-flex; align-items: center; white-space: nowrap; font-size: 0.8rem; color: var(--text-secondary);">
+          <span id="server-status-dot" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #9ca3af;"></span>
+          <span id="server-status-text" style="display: none;">Connecting to server...</span>
+        </span>
+        <button id="btn-toggle-music" class="btn btn-outline btn-sm" style="min-height:36px; padding: 0.2rem 0.6rem; display: flex; align-items: center; gap: 4px;" title="Toggle Soothing Ambient Music">
+
+          <span>🎵</span> <span id="lbl-toggle-music" data-translate="music-off">Music OFF</span>
+
+        </button>
+
+        <div id="lang-selector-group" class="lang-selector-group" title="Select Language / भाषा चुनें">
+
+          <button type="button" id="btn-lang-hi" class="lang-choice-btn" data-lang="hi-IN">🇮🇳 हिन्दी</button>
+
+          <button type="button" id="btn-lang-en" class="lang-choice-btn active" data-lang="en-US">🇬🇧 English</button>
+
+        </div>
+
+        <button id="btn-toggle-theme" class="btn btn-outline btn-sm" style="min-height:36px; width:36px; padding:0; font-size:1.1rem; display: flex; align-items: center; justify-content: center;" title="Toggle Dark/Light Mode">
+
+          🌙
+
+        </button>
+
+      </div>
+
+    </header>
+
+
+
+    <!-- Main Dynamic View Container -->
+
+    <main id="app-view-container">
+
+      
+
+      <!-- VIEW 1: Demographics / Subject & Caregiver Onboarding Entry -->
+
+      <section id="view-registration" class="app-view">
+
+        <div class="welcome-hero animate-fade-in">
+
+          <h2 data-translate="welcome-title">Welcome to MindSpring</h2>
+
+          <p data-translate="welcome-desc">A cognitive gaming and memory assistance platform designed for elderly dementia care and longitudinal tracking. To begin, please enter the patient & caregiver details below.</p>
+
+        </div>
+
+        
+
+        <div class="card registration-card animate-slide-up">
+
+          <!-- Onboarding Mode Switcher: Login vs Registration -->
+
+          <div class="onboarding-mode-switcher" style="display: flex; gap: 10px; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 1rem;">
+
+            <button type="button" id="tab-mode-login" class="mode-tab-btn active" style="flex: 1; text-align: center; font-size: 1.05rem;">
+
+              🔑 Patient PIN Login
+
+            </button>
+
+            <button type="button" id="tab-mode-register" class="mode-tab-btn" style="flex: 1; text-align: center; font-size: 1.05rem;">
+
+              📝 New Patient Registration
+
+            </button>
+
+          </div>
+
+
+
+          <!-- PANE A: Existing Patient Direct Login -->
+
+          <div id="pane-direct-login" class="onboarding-pane">
+
+            <h3 style="text-align: center; margin-bottom: 0.5rem; color: var(--primary);">Patient PIN Login</h3>
+
+            <p style="text-align: center; font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1.25rem;">Enter your Patient Name and 4-Digit Quick PIN to access your cognitive session.</p>
+
+            
+
+
+
+
+
+            <div class="form-group" style="margin-bottom: 1.25rem;">
+
+              <label for="direct-login-subject-id">Patient Name <span class="required-star">*</span></label>
+
+              <input type="text" id="direct-login-subject-id" placeholder="Enter patient name (e.g. Ram Sharma)" autocomplete="name" required style="font-size: 1.05rem; padding: 0.75rem;">
+
+            </div>
+
+
+
+            <div class="form-group" style="margin-bottom: 1rem;">
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+
+                <label for="direct-login-pin" style="margin: 0;">4-Digit Quick PIN <span class="required-star">*</span></label>
+
+                <button type="button" id="btn-open-forgot-pin" class="btn-link-forgot" title="Reset forgotten 4-digit PIN">Forgot PIN?</button>
+
+              </div>
+
+              <div class="password-field-wrapper">
+
+                <input type="password" id="direct-login-pin" class="pin-large-input" pattern="[0-9]{4}" maxlength="4" placeholder="••••" autocomplete="off">
+
+                <button type="button" id="btn-toggle-direct-pin-vis" class="btn-toggle-pin-vis" title="Show/Hide PIN">👁️</button>
+
+              </div>
+
+            </div>
+
+
+
+            <div id="direct-login-error" style="color: var(--accent-red); font-weight: 600; text-align: center; margin-bottom: 1rem; min-height: 24px; font-size: 0.95rem;"></div>
+
+
+
+            <button type="button" id="btn-submit-direct-login" class="btn btn-primary btn-lg" style="width: 100%; justify-content: center;">
+
+              <span>🔑 Log In &amp; Start Session</span> <span>➔</span>
+
+            </button>
+
+
+
+            <div style="text-align: center; margin-top: 1.25rem; border-top: 1px dashed var(--border-color); padding-top: 0.85rem; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+
+              <button type="button" id="btn-forgot-pin-secondary" class="btn-link-forgot" style="font-size: 0.88rem; color: var(--text-secondary);">
+
+                🔄 Forgot your PIN or Password? Click here to reset
+
+              </button>
+
+              <button type="button" id="btn-switch-to-register-link" class="btn-link-forgot" style="font-size: 0.92rem; color: var(--primary); font-weight: 600;">
+
+                📝 New Patient? Click here to Register a New Profile
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- PANE B: New Patient Registration Wizard -->
+
+          <div id="pane-registration-wizard" class="onboarding-pane hidden">
+
+            <div class="registration-wizard-header">
+
+              <h3 data-translate="reg-title">New Patient Registration</h3>
+
+              <div class="wizard-steps-indicator">
+
+                <span class="wizard-step-badge active" id="step-badge-1">1. Patient Profile</span>
+
+                <span class="wizard-step-badge" id="step-badge-2">2. Family Anchors</span>
+
+                <span class="wizard-step-badge" id="step-badge-3">3. Daily Routine</span>
+
+              </div>
+
+            </div>
+
+
+
+            <form id="form-registration" novalidate>
+
+              <!-- STEP 1: Patient Profile & Quick PIN -->
+
+              <div class="wizard-step-pane active-step" id="reg-step-1">
+
+                <div class="form-row">
+
+                  <div class="form-group" style="flex: 1.2;">
+
+                    <label for="reg-subject-id" data-translate="lbl-sub-id">Patient Full Name</label><span class="required-star">*</span>
+
+                    <input type="text" id="reg-subject-id" placeholder="e.g. Ram Sharma / संतोष देवी" autocomplete="name" required>
+
+                    <span class="field-hint" data-translate="sub-id-hint">Enter the patient's full name.</span>
+
+                  </div>
+
+                  
+
+                  <div class="form-group" style="flex: 1;">
+
+                    <label for="reg-phone">
+
+                      Mobile Number <span class="required-star">*</span>
+
+                    </label>
+
+                    <input type="tel" id="reg-phone" placeholder="e.g. 9876543210" maxlength="15" required autocomplete="tel">
+
+                    <span class="field-hint">Required for account access &amp; PIN recovery.</span>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="form-row">
+
+                  <div class="form-group">
+
+                    <label for="reg-age" data-translate="lbl-age">Age (Years)</label><span class="required-star">*</span>
+
+                    <input type="number" id="reg-age" min="1" max="120" placeholder="e.g. 74" required>
+
+                  </div>
+
+                  
+
+                  <div class="form-group">
+
+                    <label for="reg-gender" data-translate="lbl-gender">Gender</label><span class="required-star">*</span>
+
+                    <select id="reg-gender" required>
+
+                      <option value="" disabled selected data-translate="opt-select-gender">Select Gender</option>
+
+                      <option value="Female" data-translate="opt-female">Female</option>
+
+                      <option value="Male" data-translate="opt-male">Male</option>
+
+                      <option value="Non-binary" data-translate="opt-nonbinary">Non-binary</option>
+
+                      <option value="Prefer not to say" data-translate="opt-prefer-not-say">Prefer not to say</option>
+
+                    </select>
+
+                  </div>
+
+
+
+                  <div class="form-group">
+
+                    <label for="reg-pin">4-Digit Quick PIN (Elderly Access)</label><span class="required-star">*</span>
+
+                    <div class="password-field-wrapper">
+
+                      <input type="password" id="reg-pin" class="pin-large-input" pattern="[0-9]{4}" maxlength="4" placeholder="1234" autocomplete="off" required>
+
+                      <button type="button" id="btn-toggle-pin-vis" class="btn-toggle-pin-vis" title="Show/Hide PIN">👁️</button>
+
+                    </div>
+
+                    <span class="field-hint">Simple 4 digits so patient can easily log in.</span>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="form-row">
+
+                  <div class="form-group">
+
+                    <label for="reg-language">Preferred Voice Language</label>
+
+                    <select id="reg-language">
+
+                      <option value="hi-IN" selected>🇮🇳 Hindi (हिन्दी)</option>
+
+                      <option value="en-US">🇬🇧 English</option>
+
+                    </select>
+
+                  </div>
+
+
+
+                  <div class="form-group">
+
+                    <label for="reg-caregiver-name">
+
+                      Primary Caregiver Name <span class="required-star">*</span>
+
+                    </label>
+
+                    <input type="text" id="reg-caregiver-name" placeholder="e.g. Priya Sharma" required>
+
+                    <span class="field-hint">Family member or clinician assisting the patient.</span>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="form-row">
+
+                  <div class="form-group" style="flex: 1;">
+
+                    <label for="reg-family-cues">
+
+                      Relationship &amp; Family Member Cues <span class="required-star">*</span>
+
+                    </label>
+
+                    <input type="text" id="reg-family-cues" placeholder="e.g. Daughter / Daughter-in-law / Son" required>
+
+                    <span class="field-hint">Relation to patient (e.g., Daughter, Son, Spouse).</span>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="wizard-nav-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem;">
+
+                  <button type="button" id="btn-quick-register" class="btn btn-primary btn-lg" style="flex: 1.2; justify-content: center;">
+
+                    <span>Start Session &amp; Activate Profile</span> <span>➔</span>
+
+                  </button>
+
+                  <button type="button" class="btn btn-outline" id="btn-step-1-next" style="flex: 1; justify-content: center;">
+
+                    <span>Add Routine &amp; Notes (Optional) ➔</span>
+
+                  </button>
+
+                </div>
+
+              </div>
+
+
+
+              <!-- STEP 2: Family & Relatives -->
+
+              <div class="wizard-step-pane hidden" id="reg-step-2">
+
+                <div class="form-group">
+
+                  <label for="reg-notes" data-translate="lbl-notes">Clinical &amp; Baseline Observational Notes</label> <span class="optional-text">(Optional)</span>
+
+                  <textarea id="reg-notes" rows="2" placeholder="Enter baseline memory observations, medical diagnosis, etc."></textarea>
+
+                </div>
+
+
+
+                <div class="wizard-nav-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+
+                  <button type="button" class="btn btn-outline" id="btn-step-2-back">🠔 Back</button>
+
+                  <button type="button" class="btn btn-primary" id="btn-step-2-next">Next: Routine &amp; Meds ➔</button>
+
+                </div>
+
+              </div>
+
+
+
+              <!-- STEP 3: Daily Routine & Reminders -->
+
+              <div class="wizard-step-pane hidden" id="reg-step-3">
+
+                <div class="form-group">
+
+                  <label for="reg-morning-med">Morning Medication Schedule <span class="optional-text">(Optional - Leave blank if none)</span></label>
+
+                  <input type="text" id="reg-morning-med" placeholder="e.g. 8:30 AM - BP Tablet (or leave empty)">
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                  <label for="reg-afternoon-routine">Afternoon Routine / Activity <span class="optional-text">(Optional - Leave blank if none)</span></label>
+
+                  <input type="text" id="reg-afternoon-routine" placeholder="e.g. 4:00 PM - Evening Walk (or leave empty)">
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                  <label for="reg-evening-med">Evening Medication Schedule <span class="optional-text">(Optional - Leave blank if none)</span></label>
+
+                  <input type="text" id="reg-evening-med" placeholder="e.g. 9:00 PM - Diabetes Medicine (or leave empty)">
+
+                </div>
+
+
+
+                <div class="wizard-nav-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+
+                  <button type="button" class="btn btn-outline" id="btn-step-3-back">🠔 Back</button>
+
+                  <button type="button" id="btn-submit-registration" class="btn btn-primary btn-lg">
+
+                    <span>Start Session &amp; Activate Profile</span> <span>➔</span>
+
+                  </button>
+
+                </div>
+
+              </div>
+
+
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- VIEW 2: Games Selector & Daily Orientation Widget -->
+
+      <section id="view-home" class="app-view hidden">
+
+        
+
+        <!-- DAILY CONTEXTUAL ORIENTATION WIDGET -->
+
+        <div id="daily-orientation-card" class="card daily-orientation-widget animate-slide-up" style="margin-bottom: 1.5rem;">
+
+          <div class="orientation-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+
+            <div style="display:flex; align-items:center; gap:10px;">
+
+              <span style="font-size:2.2rem;">☀️</span>
+
+              <div>
+
+                <h3 id="orient-greeting-title" style="margin:0; color:var(--primary); font-size:1.4rem;">Good Morning!</h3>
+
+                <span id="orient-date-display" style="font-size:0.9rem; color:var(--text-secondary); font-weight:500;">Tuesday, September 8, 2026</span>
+
+              </div>
+
+            </div>
+
+            <button id="btn-speak-daily-orientation" class="btn btn-primary btn-sm" style="display:flex; align-items:center; gap:6px;">
+
+              <span>🔊</span> <span id="lbl-speak-orientation">Hear Daily Greeting (आज का संदेश सुनें)</span>
+
+            </button>
+
+          </div>
+
+
+
+          <div class="orientation-details-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-top:1.2rem; padding:1rem; border-radius:12px; border:1px solid var(--border-color); background: rgba(255,255,255,0.4);">
+
+            <div class="orient-detail-item">
+
+              <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">⏰ NEXT UPCOMING SCHEDULE:</span>
+
+              <div id="orient-next-routine" style="font-weight:700; color:var(--text-primary); font-size:1.05rem; margin-top:3px;">No routine scheduled</div>
+
+            </div>
+
+            <div class="orient-detail-item">
+
+              <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">👨‍👩‍👧 CAREGIVER ANCHOR:</span>
+
+              <div id="orient-caregiver-info" style="font-weight:700; color:var(--primary); font-size:1.05rem; margin-top:3px;">Caregiver assigned</div>
+
+            </div>
+
+            <div class="orient-detail-item">
+
+              <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">🧠 TARGET EXERCISE TODAY:</span>
+
+              <div id="orient-prescribed-exercise" style="font-weight:700; color:var(--secondary); font-size:1.05rem; margin-top:3px;">Digit Span &amp; Memory Recall</div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- MASTER ACTIVITIES FROSTED GLASS CONTAINER PANEL (IMAGE 2 CONCEPT MATCH) -->
+
+        <div class="activities-glass-panel animate-slide-up">
+
+          
+
+          <!-- Top Glass Bar -->
+
+          <div class="glass-panel-topbar">
+
+            <div class="glass-brand-title">
+
+              <span class="brand-brain-icon">🧠</span>
+
+              <span>MindSpring</span>
+
+            </div>
+
+            <div class="glass-user-welcome">
+
+              <span>Welcome back, <strong id="glass-patient-display-name">Patient</strong>!</span>
+
+              <div class="glass-user-avatar">👤</div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Glass Center Header -->
+
+          <div class="glass-panel-heading">
+
+            <h2>Choose Your Activity</h2>
+
+            <p>Pick a game to start!</p>
+
+          </div>
+
+
+
+          <!-- 2-Column Responsive Games Grid matching Image 2 -->
+
+          <div class="glass-cards-grid">
+
+
+
+            <!-- Card 1: Virtual Supermarket Task (Green Neon Frame) -->
+
+            <div class="neon-game-card neon-frame-green" id="card-shoppingtask">
+
+              <div>
+
+                <div class="card-header-flex">
+
+                  <div class="card-icon-tile">🛒</div>
+
+                  <div class="card-text-box">
+
+                    <div class="card-title-text" data-translate="game-st-title">Shopping Task</div>
+
+                    <div class="card-desc-text" data-translate="game-st-desc">Virtual supermarket shopping. Remember items, quantities, and budget math.</div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="neon-progress-wrapper">
+
+                  <div class="neon-progress-track">
+
+                    <div class="neon-progress-fill fill-green-neon" id="card-progress-fill-shoppingtask" style="width: 0%;"></div>
+
+                    <span class="neon-progress-pct-badge" id="card-progress-pct-shoppingtask">0%</span>
+
+                  </div>
+
+                  <div class="card-level-subtitle" id="card-level-label-shoppingtask">Level 1: Fresh Produce Grocery</div>
+
+                </div>
+
+              </div>
+
+
+
+              <button type="button" class="btn-neon-play btn-game-start" data-game="shoppingtask">PLAY</button>
+
+            </div>
+
+
+
+
+
+            <!-- Card 2: Cooking Recipe Master (Cyan Neon Frame) -->
+
+            <div class="neon-game-card neon-frame-cyan" id="card-cookinggame">
+
+              <div>
+
+                <div class="card-header-flex">
+
+                  <div class="card-icon-tile">🍳</div>
+
+                  <div class="card-text-box">
+
+                    <div class="card-title-text" data-translate="game-cg-title">Cooking Recipe Master</div>
+
+                    <div class="card-desc-text" data-translate="game-cg-desc">Test procedural culinary memory and step-by-step recipe preparation.</div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="neon-progress-wrapper">
+
+                  <div class="neon-progress-track">
+
+                    <div class="neon-progress-fill fill-cyan-neon" id="card-progress-fill-cookinggame" style="width: 0%;"></div>
+
+                    <span class="neon-progress-pct-badge" id="card-progress-pct-cookinggame">0%</span>
+
+                  </div>
+
+                  <div class="card-level-subtitle" id="card-level-label-cookinggame">Level 1: Today's Special Recipe</div>
+
+                </div>
+
+              </div>
+
+
+
+              <button type="button" class="btn-neon-play btn-game-start" data-game="cookinggame">PLAY</button>
+
+            </div>
+
+
+
+            <!-- Card 3: Memory Recall Game (Green Neon Frame) -->
+
+            <div class="neon-game-card neon-frame-green" id="card-memoryrecall">
+
+              <div>
+
+                <div class="card-header-flex">
+
+                  <div class="card-icon-tile">🧠</div>
+
+                  <div class="card-text-box">
+
+                    <div class="card-title-text" data-translate="game-mr-title">Memory Recall Game</div>
+
+                    <div class="card-desc-text" data-translate="game-mr-desc">Remember and match objects. Voice assistant &amp; visual pattern recall.</div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="neon-progress-wrapper">
+
+                  <div class="neon-progress-track">
+
+                    <div class="neon-progress-fill fill-green-neon" id="card-progress-fill-memoryrecall" style="width: 0%;"></div>
+
+                    <span class="neon-progress-pct-badge" id="card-progress-pct-memoryrecall">0%</span>
+
+                  </div>
+
+                  <div class="card-level-subtitle" id="card-level-label-memoryrecall">Level 1: Short Term Memory</div>
+
+                </div>
+
+              </div>
+
+
+
+              <button type="button" class="btn-neon-play btn-game-start" data-game="memoryrecall">PLAY</button>
+
+            </div>
+
+
+
+            <!-- Card 4: Spatial Memory Span (Cyan Neon Frame) -->
+
+            <div class="neon-game-card neon-frame-cyan" id="card-spatialspan">
+
+              <div>
+
+                <div class="card-header-flex">
+
+                  <div class="card-icon-tile">🟢</div>
+
+                  <div class="card-text-box">
+
+                    <div class="card-title-text" data-translate="game-ss-title">Spatial Memory Span</div>
+
+                    <div class="card-desc-text" data-translate="game-ss-desc">Visuospatial Corsi blocks. Follow and copy the spatial sequence.</div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="neon-progress-wrapper">
+
+                  <div class="neon-progress-track">
+
+                    <div class="neon-progress-fill fill-cyan-neon" id="card-progress-fill-spatialspan" style="width: 0%;"></div>
+
+                    <span class="neon-progress-pct-badge" id="card-progress-pct-spatialspan">0%</span>
+
+                  </div>
+
+                  <div class="card-level-subtitle" id="card-level-label-spatialspan">Level 1: Corsi Spatial Patterns</div>
+
+                </div>
+
+              </div>
+
+
+
+              <button type="button" class="btn-neon-play btn-game-start" data-game="spatialspan">PLAY</button>
+
+            </div>
+
+
+
+            <!-- Card 5: Digit Span (Green Neon Frame) -->
+
+            <div class="neon-game-card neon-frame-green" id="card-digitspan">
+
+              <div>
+
+                <div class="card-header-flex">
+
+                  <div class="card-icon-tile">🔢</div>
+
+                  <div class="card-text-box">
+
+                    <div class="card-title-text" data-translate="game-ds-title">Digit Span</div>
+
+                    <div class="card-desc-text" data-translate="game-ds-desc">Short-term working memory sequence recall in forward or backward order.</div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="neon-progress-wrapper">
+
+                  <div class="neon-progress-track">
+
+                    <div class="neon-progress-fill fill-green-neon" id="card-progress-fill-digitspan" style="width: 0%;"></div>
+
+                    <span class="neon-progress-pct-badge" id="card-progress-pct-digitspan">0%</span>
+
+                  </div>
+
+                  <div class="card-level-subtitle" id="card-level-label-digitspan">Level 1: Working Memory Sequence</div>
+
+                </div>
+
+              </div>
+
+
+
+              <button type="button" class="btn-neon-play btn-game-start" data-game="digitspan">PLAY</button>
+
+            </div>
+
+
+
+            <!-- Card 6: Card Match (Cyan Neon Frame) -->
+
+            <div class="neon-game-card neon-frame-cyan" id="card-cardmatch">
+
+              <div>
+
+                <div class="card-header-flex">
+
+                  <div class="card-icon-tile">🃏</div>
+
+                  <div class="card-text-box">
+
+                    <div class="card-title-text" data-translate="game-cm-title">Card Match</div>
+
+                    <div class="card-desc-text" data-translate="game-cm-desc">Visual matching and memory. Flip cards to find matching pairs.</div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="neon-progress-wrapper">
+
+                  <div class="neon-progress-track">
+
+                    <div class="neon-progress-fill fill-cyan-neon" id="card-progress-fill-cardmatch" style="width: 0%;"></div>
+
+                    <span class="neon-progress-pct-badge" id="card-progress-pct-cardmatch">0%</span>
+
+                  </div>
+
+                  <div class="card-level-subtitle" id="card-level-label-cardmatch">Level 1: Adaptive Grid Pairs</div>
+
+                </div>
+
+              </div>
+
+
+
+              <button type="button" class="btn-neon-play btn-game-start" data-game="cardmatch">PLAY</button>
+
+            </div>
+
+
+
+            <!-- Card 7: Odd One Out (Green Neon Frame) -->
+
+            <div class="neon-game-card neon-frame-green" id="card-oddoneout">
+
+              <div>
+
+                <div class="card-header-flex">
+
+                  <div class="card-icon-tile">🔍</div>
+
+                  <div class="card-text-box">
+
+                    <div class="card-title-text" data-translate="game-ooo-title">Odd One Out</div>
+
+                    <div class="card-desc-text" data-translate="game-ooo-desc">Semantic association &amp; categorization. Identify items that do not fit.</div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="neon-progress-wrapper">
+
+                  <div class="neon-progress-track">
+
+                    <div class="neon-progress-fill fill-green-neon" id="card-progress-fill-oddoneout" style="width: 0%;"></div>
+
+                    <span class="neon-progress-pct-badge" id="card-progress-pct-oddoneout">0%</span>
+
+                  </div>
+
+                  <div class="card-level-subtitle" id="card-level-label-oddoneout">Level 1: Logical Categorization</div>
+
+                </div>
+
+              </div>
+
+
+
+              <button type="button" class="btn-neon-play btn-game-start" data-game="oddoneout">PLAY</button>
+
+            </div>
+
+
+
+            <!-- Card 8: Sound Recall (Cyan Neon Frame) -->
+
+            <div class="neon-game-card neon-frame-cyan" id="card-soundrecall">
+
+              <div>
+
+                <div class="card-header-flex">
+
+                  <div class="card-icon-tile">🎵</div>
+
+                  <div class="card-text-box">
+
+                    <div class="card-title-text" data-translate="game-sr-title">Sound Recall</div>
+
+                    <div class="card-desc-text" data-translate="game-sr-desc">Auditory memory span. Listen to acoustic tone sequences and recall order.</div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="neon-progress-wrapper">
+
+                  <div class="neon-progress-track">
+
+                    <div class="neon-progress-fill fill-cyan-neon" id="card-progress-fill-soundrecall" style="width: 0%;"></div>
+
+                    <span class="neon-progress-pct-badge" id="card-progress-pct-soundrecall">0%</span>
+
+                  </div>
+
+                  <div class="card-level-subtitle" id="card-level-label-soundrecall">Level 1: Auditory Sequence</div>
+
+                </div>
+
+              </div>
+
+
+
+              <button type="button" class="btn-neon-play btn-game-start" data-game="soundrecall">PLAY</button>
+
+            </div>
+
+
+
+            <!-- Card 9: Grid Puzzle (Green Neon Frame) -->
+
+            <div class="neon-game-card neon-frame-green" id="card-gridpuzzle">
+
+              <div>
+
+                <div class="card-header-flex">
+
+                  <div class="card-icon-tile">🧩</div>
+
+                  <div class="card-text-box">
+
+                    <div class="card-title-text" data-translate="game-gp-title">Grid Puzzle</div>
+
+                    <div class="card-desc-text" data-translate="game-gp-desc">Arrange scrambled picture pieces into the grid to restore the full image.</div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="neon-progress-wrapper">
+
+                  <div class="neon-progress-track">
+
+                    <div class="neon-progress-fill fill-green-neon" id="card-progress-fill-gridpuzzle" style="width: 0%;"></div>
+
+                    <span class="neon-progress-pct-badge" id="card-progress-pct-gridpuzzle">0%</span>
+
+                  </div>
+
+                  <div class="card-level-subtitle" id="card-level-label-gridpuzzle">Level 1: 2x2 Picture Grid</div>
+
+                </div>
+
+              </div>
+
+
+
+              <button type="button" class="btn-neon-play btn-game-start" data-game="gridpuzzle">PLAY</button>
+
+            </div>
+
+
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- VIEW 3: Gameplay Arena -->
+
+      <section id="view-gameplay" class="app-view hidden">
+
+        <!-- Back Navigation -->
+
+        <button id="btn-leave-game" class="btn-game-exit-top btn-back">
+
+          <span>👈</span> <span data-translate="btn-exit-menu">Exit Game</span>
+
+        </button>
+
+
+
+        <!-- Current Game Interface Container -->
+
+        <div id="gameplay-arena" class="card gameplay-card">
+
+          <!-- Game screens will be injected here by individual JS controllers -->
+
+          <div id="game-instructions-screen" class="game-sub-screen">
+
+            <div class="instr-icon" id="instr-icon">🧠</div>
+
+            <h2 id="instr-title">Game Title</h2>
+
+            <div id="instr-description" class="instr-body">
+
+              <!-- Dynamically populated rules -->
+
+            </div>
+
+            <button id="btn-start-playing" class="btn btn-primary btn-lg">Start Activity</button>
+
+          </div>
+
+
+
+          <div id="game-active-screen" class="game-sub-screen hidden">
+
+            <!-- Active gameplay injected here -->
+
+          </div>
+
+
+
+          <div id="game-results-screen" class="game-sub-screen hidden">
+
+            <div class="results-celebration">🎉</div>
+
+            <h2>Activity Completed!</h2>
+
+            <p>Thank you for completing this task. Your data has been recorded.</p>
+
+            
+
+            <div class="results-stats" id="results-stats-container">
+
+              <!-- Summary of results shown here -->
+
+            </div>
+
+
+
+            <div class="results-actions">
+
+              <button id="btn-results-retry" class="btn btn-secondary">Play Again</button>
+
+              <button id="btn-results-menu" class="btn btn-primary">Return to Menu</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- VIEW 3.5: Standalone Voice Assistant Section (IMAGE 2 MATCH) -->
+
+      <section id="view-voice" class="app-view hidden">
+
+        <div class="voice-assistant-view-container animate-slide-up">
+
+          
+
+          <!-- Outer Header Tab -->
+
+          <div class="voice-tab-header">
+
+            <span class="tab-chip-title">MindSpring Cognitive Health</span>
+
+          </div>
+
+
+
+          <!-- Main Inner Panel -->
+
+          <div class="voice-assistant-hero-card">
+
+            
+
+            <!-- Top Section Title -->
+
+            <div class="voice-section-title">
+
+              <span class="title-icon">🎙️</span>
+
+              <h2>Voice Assistant</h2>
+
+            </div>
+
+
+
+            <!-- Central Mascot Avatar -->
+
+            <div class="mascot-avatar-hero-wrapper">
+
+              <div class="mascot-avatar-hero-circle">🦊</div>
+
+              <h3 class="mascot-hero-label">MindSpring Guide</h3>
+
+            </div>
+
+
+
+            <!-- Speech Bubble Greeting -->
+
+            <div class="mascot-chat-bubble-wrapper">
+
+              <div class="mascot-bubble-mini-avatar">🦊</div>
+
+              <div class="mascot-chat-bubble-teal" id="voice-assistant-chat-bubble">
+
+                "Hello! I'm MindSpring. How can I help you improve your cognitive wellness today?"
+
+              </div>
+
+            </div>
+
+
+
+            <!-- Dual-Language Quick Prompt Chips (English & Hindi) -->
+
+            <div class="prompt-chips-dual-wrapper">
+
+              <div class="prompt-chip-pair">
+
+                <button type="button" class="btn-prompt-chip en-chip" data-speak-en="Let's start your cognitive exercise! Pick any task from the games menu." data-action="start-exercise">
+
+                  <span>Start cognitive exercise</span>
+
+                </button>
+
+                <button type="button" class="btn-prompt-chip hi-chip" data-speak-hi="चलिए संज्ञानात्मक अभ्यास शुरू करते हैं! खेल मेनू से कोई भी गेम चुनें।" data-action="start-exercise">
+
+                  <span>संज्ञानात्मक अभ्यास शुरू करें</span>
+
+                </button>
+
+              </div>
+
+
+
+              <div class="prompt-chip-pair">
+
+                <button type="button" class="btn-prompt-chip en-chip" data-speak-en="Your memory performance score is recorded after each session. Check the dashboard tab for details!" data-action="check-score">
+
+                  <span>Check memory score</span>
+
+                </button>
+
+                <button type="button" class="btn-prompt-chip hi-chip" data-speak-hi="प्रत्येक सत्र के बाद आपकी याददाश्त का स्कोर सहेजा जाता है। विवरण के लिए डैशबोर्ड देखें!" data-action="check-score">
+
+                  <span>याददाश्त का स्कोर जांचें</span>
+
+                </button>
+
+              </div>
+
+
+
+              <div class="prompt-chip-pair">
+
+                <button type="button" class="btn-prompt-chip en-chip" data-speak-en="Close your eyes, take a deep breath in... hold... and breathe out gently. Daily relaxation sharpens memory." data-action="meditation">
+
+                  <span>Daily meditation session</span>
+
+                </button>
+
+                <button type="button" class="btn-prompt-chip hi-chip" data-speak-hi="अपनी आँखें बंद करें, एक गहरी साँस लें... धीरे-धीरे छोड़ें। दैनिक ध्यान मन को शांत रखता है।" data-action="meditation">
+
+                  <span>दैनिक ध्यान सत्र</span>
+
+                </button>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- Colorful Multi-Wave Audio Visualizer -->
+
+            <div class="soundwave-sine-container">
+
+              <svg class="sine-wave-svg" viewBox="0 0 800 120" preserveAspectRatio="none">
+
+                <path class="wave-layer wave-layer-pink" d="M0 60 Q200 10, 400 60 T800 60" />
+
+                <path class="wave-layer wave-layer-cyan" d="M0 60 Q200 100, 400 60 T800 60" />
+
+                <path class="wave-layer wave-layer-teal" d="M0 60 Q150 20, 300 60 T600 60 T800 60" />
+
+                <path class="wave-layer wave-layer-green" d="M0 60 Q250 90, 500 60 T800 60" />
+
+              </svg>
+
+            </div>
+
+
+
+            <!-- Large 3D Glowing Microphone Button ("TAP TO SPEAK") -->
+
+            <div class="tap-to-speak-container">
+
+              <div class="mic-glow-rings-wrapper">
+
+                <button type="button" id="btn-tap-to-speak" class="tap-to-speak-btn" title="Tap to talk to MindSpring Voice Assistant">
+
+                  <div class="mic-icon-inner">🎙️</div>
+
+                  <svg class="curved-text-svg" viewBox="0 0 200 200">
+
+                    <path id="curve-path" d="M 30,100 A 70,70 0 0,1 170,100" fill="transparent" />
+
+                    <text class="curved-text-label">
+
+                      <textPath href="#curve-path" startOffset="50%" text-anchor="middle">
+
+                        TAP TO SPEAK
+
+                      </textPath>
+
+                    </text>
+
+                  </svg>
+
+                </button>
+
+              </div>
+
+
+
+              <!-- Listening Status -->
+
+              <div id="voice-assistant-status-text" class="listening-status-subtext">
+
+                Tap mic to talk to MindSpring (English/हिंदी)
+
+              </div>
+
+
+
+              <!-- Action Controls -->
+
+              <div class="voice-controls-row">
+
+                <button type="button" id="btn-voice-cancel" class="btn-voice-link">Cancel</button>
+
+                <span class="divider">|</span>
+
+                <button type="button" id="btn-voice-settings" class="btn-voice-link">Settings</button>
+
+              </div>
+
+            </div>
+
+
+
+          </div>
+
+
+
+          <!-- DEDICATED VOICE ASSISTANT FEEDBACK SECTION -->
+
+          <div class="card voice-feedback-section-card" style="margin-top: 2rem;">
+
+            
+
+            <!-- FEEDBACK VOICE ASSISTANT MASCOT WIDGET -->
+
+            <div id="feedback-mascot-widget" class="feedback-mascot-widget animate-slide-up">
+
+              <div class="mascot-flex-layout">
+
+                <div class="mascot-avatar-box">
+
+                  <div class="mascot-avatar-circle feedback-mascot-avatar" id="feedback-mascot-avatar" title="Click me to talk with Voice Assistant">🦊</div>
+
+                  <div id="feedback-mascot-soundwave" class="soundwave-equalizer hidden">
+
+                    <span class="soundwave-bar"></span>
+
+                    <span class="soundwave-bar"></span>
+
+                    <span class="soundwave-bar"></span>
+
+                    <span class="soundwave-bar"></span>
+
+                  </div>
+
+                </div>
+
+                <div class="mascot-body-box">
+
+                  <div class="mascot-header-row">
+
+                    <h4 class="mascot-title">MindSpring Feedback Guide 🦊 <span class="mascot-sublabel">(माइंडस्प्रिंग फीडबैक सहायक)</span></h4>
+
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap: wrap;">
+
+                      <span class="badge badge-purple">Voice Assist Active</span>
+
+                      <button type="button" id="btn-feedback-read-prompt" class="btn-subtle-audio" title="Listen to feedback guide in Hindi/English">
+
+                        🔊 <span>प्रश्न सुनें (Listen)</span>
+
+                      </button>
+
+                    </div>
+
+                  </div>
+
+                  <div class="speech-bubble-container">
+
+                    <div class="speech-bubble" id="feedback-mascot-speech-bubble">
+
+                      "नमस्ते! I am here to help you share your thoughts. Tap any quick review chip below or tap the microphone to speak your feedback!"
+
+                    </div>
+
+                  </div>
+
+                  <div class="feedback-prompt-chips-wrapper">
+
+                    <button type="button" class="feedback-prompt-chip" data-speak-hi="मुझे 5-स्टार अनुभव मिला! आवाज़ बहुत स्पष्ट और मददगार है।" data-speak-en="I had a 5-star experience! The speech assistant is clear and helpful." data-stars="5" data-text="5-Star experience! The voice assistant is clear and very helpful.">
+
+                      ⭐ <span>"बहुत बढ़िया लगा (5-Star Experience)"</span>
+
+                    </button>
+
+                    <button type="button" class="feedback-prompt-chip" data-speak-hi="आवाज़ का उच्चारण बिल्कुल स्पष्ट और समझने में बहुत आसान है।" data-speak-en="The voice pronunciation is crystal clear and easy to understand." data-check="chk-voice-clarity" data-text="Pronunciation is crystal clear and easy to understand.">
+
+                      🔊 <span>"आवाज़ बिल्कुल साफ़ है (Clear Voice)"</span>
+
+                    </button>
+
+                    <button type="button" class="feedback-prompt-chip" data-speak-hi="माइक बहुत तेज़ी से और सही पहचानता है।" data-speak-en="The microphone recognizes voice speech very quickly." data-check="chk-voice-responsive" data-text="Microphone recognition is very responsive and fast.">
+
+                      ⚡ <span>"माइक बहुत तेज़ है (Fast Mic)"</span>
+
+                    </button>
+
+                    <button type="button" class="feedback-prompt-chip" data-speak-hi="कृपया हिंदी में थोड़ा और धीरे और रुक-रुक कर बोलें।" data-speak-en="Please speak a little slower and gently in Hindi." data-text="Please speak a bit slower and gently in Hindi.">
+
+                      🐢 <span>"थोड़ा धीरे बोलें (Speak Slower)"</span>
+
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="feedback-divider" style="margin: 1.5rem 0; border-top: 1px dashed var(--border-color);"></div>
+
+
+
+            <h3 style="margin-top: 0; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+
+              <span>💬</span> <span>Voice Assistant Feedback &amp; Suggestions</span>
+
+            </h3>
+
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.2rem;">
+
+              How helpful was MindSpring Guide today? Share your thoughts to help us improve the speech assistant:
+
+            </p>
+
+
+
+            <form id="form-voice-feedback">
+
+              <!-- Star Rating -->
+
+              <div class="rating-stars-wrapper" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+
+                <span style="font-weight: 600; font-size: 0.95rem;">Rating:</span>
+
+                <div class="star-rating-group" id="voice-star-rating" style="display: flex; gap: 6px; font-size: 1.6rem; cursor: pointer;">
+
+                  <span class="star-item" data-value="1">⭐</span>
+
+                  <span class="star-item" data-value="2">⭐</span>
+
+                  <span class="star-item" data-value="3">⭐</span>
+
+                  <span class="star-item" data-value="4">⭐</span>
+
+                  <span class="star-item active" data-value="5">⭐</span>
+
+                </div>
+
+                <span id="star-rating-label" style="font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-left: 8px;">Excellent (5/5)</span>
+
+              </div>
+
+
+
+              <!-- Quick Criteria Checkboxes -->
+
+              <div class="feedback-criteria-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-bottom: 1rem;">
+
+                <label class="checkbox-label" style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
+
+                  <input type="checkbox" id="chk-voice-clarity" checked> <span>🔊 Clear Voice Pronunciation</span>
+
+                </label>
+
+                <label class="checkbox-label" style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
+
+                  <input type="checkbox" id="chk-voice-hindi" checked> <span>🇮🇳 Good Hindi / English Support</span>
+
+                </label>
+
+                <label class="checkbox-label" style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
+
+                  <input type="checkbox" id="chk-voice-responsive" checked> <span>⚡ Fast Mic Recognition</span>
+
+                </label>
+
+              </div>
+
+
+
+              <!-- Comments Text Box with Speech-to-Text Voice Dictation Assistant -->
+
+              <div class="form-group" style="margin-bottom: 1.2rem;">
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
+
+                  <label for="txt-voice-feedback-comments" style="font-size: 0.9rem; font-weight: 600; margin: 0;">
+
+                    Your Comments / Suggestions (अपने सुझाव लिखें):
+
+                  </label>
+
+                  
+
+                  <!-- Voice Dictation Assistant Button -->
+
+                  <button type="button" id="btn-feedback-voice-dictate" class="btn-voice-dictate" title="Speak feedback using microphone">
+
+                    <span class="dictate-mic-dot"></span>
+
+                    <span class="dictate-icon">🎙️</span>
+
+                    <span id="btn-dictate-label">बोलकर सुझाव दें (Tap to Speak)</span>
+
+                  </button>
+
+                </div>
+
+
+
+                <!-- Dictation Live Status -->
+
+                <div id="feedback-voice-dictate-status" class="dictate-status-bar hidden">
+
+                  <span class="pulse-recording-dot"></span>
+
+                  <span id="feedback-dictate-status-text">Listening... Please speak your feedback in Hindi or English (माइक चालू है... बोलिए)</span>
+
+                </div>
+
+
+
+                <textarea id="txt-voice-feedback-comments" rows="3" placeholder="e.g. The voice is easy to understand. Speak a bit slower in Hindi." style="width: 100%; border-radius: 8px; padding: 0.75rem; border: 1px solid var(--border-color); font-family: inherit; font-size: 0.95rem;"></textarea>
+
+              </div>
+
+
+
+              <div id="voice-feedback-success-msg" class="hidden" style="color: var(--accent-green); font-weight: 600; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 6px;">
+
+                <span>✅</span> <span>Thank you! Your feedback has been saved.</span>
+
+              </div>
+
+
+
+              <button type="submit" id="btn-submit-voice-feedback" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
+
+                <span>📤 Send Voice Assistant Feedback</span>
+
+              </button>
+
+            </form>
+
+          </div>
+
+
+
+        </div>
+
+      </section>
+
+
+
+      <!-- VIEW 4: Researcher Dashboard -->
+
+      <section id="view-dashboard" class="app-view hidden">
+
+        <div class="dashboard-layout">
+
+          
+
+          <!-- Sidebar: Session List -->
+
+          <div class="dashboard-sidebar card">
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 0.8rem;">
+
+              <h3 id="dashboard-sidebar-title" style="margin:0;">Recorded Sessions</h3>
+
+              <button id="btn-toggle-admin-portal" class="btn btn-sm btn-outline" style="font-size:0.8rem; padding: 4px 8px;" title="Unlock Clinician / Admin Master Portal">
+
+                🔐 Admin Portal
+
+              </button>
+
+            </div>
+
+
+
+            <!-- Admin Banner (Shown when admin mode unlocked) -->
+
+            <div id="admin-mode-banner" class="hidden" style="background: rgba(230, 81, 0, 0.1); border: 1px dashed var(--secondary); padding: 8px; border-radius: 6px; font-size: 0.8rem; margin-bottom: 0.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;">
+
+              <span>🔓 <strong>Master Admin Access Active</strong></span>
+
+              <div style="display: flex; gap: 4px;">
+
+                <button id="btn-change-admin-pin" class="btn btn-xs btn-outline" style="font-size:0.75rem; padding: 2px 6px;" title="Change Admin Master Password">⚙️ Password</button>
+
+                <button id="btn-lock-admin" class="btn btn-xs btn-outline" style="font-size:0.75rem; padding: 2px 6px;">🔒 Lock</button>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="sidebar-actions" id="sidebar-admin-actions">
+
+              <button id="btn-export-all-json" class="btn btn-outline btn-sm btn-full" title="Download entire dataset as JSON">
+
+                💾 Export JSON Backup
+
+              </button>
+
+              <button id="btn-export-all-summary-csv" class="btn id-summary-csv btn-outline btn-sm btn-full" title="Export session metadata to CSV">
+
+                📊 Export Sessions CSV
+
+              </button>
+
+              <button id="btn-clear-db" class="btn btn-danger btn-sm btn-full" title="Permanently wipe all records">
+
+                🗑️ Clear All Records
+
+              </button>
+
+            </div>
+
+            
+
+            <div class="session-search-wrapper" id="sidebar-search-wrapper">
+
+              <input type="text" id="dashboard-search" placeholder="Search Patient Name...">
+
+            </div>
+
+            
+
+            <ul id="session-list" class="session-list-items">
+
+              <!-- Populated by database -->
+
+              <li class="empty-list-message">No sessions recorded yet.</li>
+
+            </ul>
+
+          </div>
+
+          
+
+          <!-- Main Content: Session Details -->
+
+          <div class="dashboard-content card">
+
+            <div id="dashboard-no-selection" class="dashboard-empty-state">
+
+              <div class="empty-icon">📊</div>
+
+              <h3>No Patient Selected</h3>
+
+              <p>Select a patient record from the list on the left to view detailed results, performance metrics, and learning charts.</p>
+
+            </div>
+
+            
+
+            <div id="dashboard-session-detail" class="dashboard-detail-view hidden">
+
+              <!-- IMAGE 2 HERO POST-GAME DASHBOARD CARD -->
+
+              <div id="image2-dashboard-hero-container"></div>
+
+
+
+              <!-- Header info of selected patient -->
+
+              <div class="detail-header">
+
+                <div>
+
+                  <h2 id="detail-subject-title">Patient Name</h2>
+
+                  <span id="detail-timestamp" class="detail-timestamp">Date: -</span>
+
+                </div>
+
+                <div class="detail-demographics">
+
+                  <span class="demo-tag">Age: <strong id="detail-age">-</strong></span>
+
+                  <span class="demo-tag">Gender: <strong id="detail-gender">-</strong></span>
+
+                </div>
+
+              </div>
+
+
+
+              <!-- Notes Box -->
+
+              <div class="detail-notes-box">
+
+                <strong>Caregiver &amp; Clinical Notes:</strong>
+
+                <p id="detail-notes">No notes provided for this session.</p>
+
+              </div>
+
+
+
+              <!-- COGNITIVE FINGERPRINT VISUALIZATION CARD -->
+
+              <div class="card cognitive-fingerprint-card" style="margin-bottom: 1.5rem; padding: 1.25rem; background: #fdfefe; border: 2px solid var(--primary-light); border-radius: 10px;">
+
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 1rem;">
+
+                  <div>
+
+                    <h3 style="margin:0; color:var(--primary); font-size:1.25rem; display:flex; align-items:center; gap:8px;">
+
+                      <span>🧬</span> <span>Patient Cognitive Fingerprint Profile</span>
+
+                    </h3>
+
+                    <span style="font-size:0.85rem; color:var(--text-secondary);">Multidimensional domain scoring (0% to 100%) derived from game telemetry logs.</span>
+
+                  </div>
+
+                  <span class="badge badge-purple" id="fingerprint-status-badge">Profile Generated</span>
+
+                </div>
+
+
+
+                <!-- 9 Domain Bars -->
+
+                <div class="fingerprint-bars-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+
+                  <div class="fingerprint-domain-item">
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:4px;">
+
+                      <span>🔢 Working Memory (Digit Span)</span>
+
+                      <span id="fp-val-digitspan">0%</span>
+
+                    </div>
+
+                    <div class="fp-progress-track"><div class="fp-progress-bar" id="fp-bar-digitspan" style="width:0%;"></div></div>
+
+                  </div>
+
+
+
+                  <div class="fingerprint-domain-item">
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:4px;">
+
+                      <span>🧠 Short-Term Visual (Memory Recall)</span>
+
+                      <span id="fp-val-memoryrecall">0%</span>
+
+                    </div>
+
+                    <div class="fp-progress-track"><div class="fp-progress-bar" id="fp-bar-memoryrecall" style="width:0%;"></div></div>
+
+                  </div>
+
+
+
+                  <div class="fingerprint-domain-item">
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:4px;">
+
+                      <span>🟢 Visuospatial Span (Spatial Span)</span>
+
+                      <span id="fp-val-spatialspan">0%</span>
+
+                    </div>
+
+                    <div class="fp-progress-track"><div class="fp-progress-bar" id="fp-bar-spatialspan" style="width:0%;"></div></div>
+
+                  </div>
+
+
+
+                  <div class="fingerprint-domain-item">
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:4px;">
+
+                      <span>🔍 Categorization (Odd One Out)</span>
+
+                      <span id="fp-val-oddoneout">0%</span>
+
+                    </div>
+
+                    <div class="fp-progress-track"><div class="fp-progress-bar" id="fp-bar-oddoneout" style="width:0%;"></div></div>
+
+                  </div>
+
+
+
+                  <div class="fingerprint-domain-item">
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:4px;">
+
+                      <span>🎵 Auditory Memory (Sound Recall)</span>
+
+                      <span id="fp-val-soundrecall">0%</span>
+
+                    </div>
+
+                    <div class="fp-progress-track"><div class="fp-progress-bar" id="fp-bar-soundrecall" style="width:0%;"></div></div>
+
+                  </div>
+
+
+
+                  <div class="fingerprint-domain-item">
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:4px;">
+
+                      <span>🍳 Procedural Memory (Cooking Game)</span>
+
+                      <span id="fp-val-cookinggame">0%</span>
+
+                    </div>
+
+                    <div class="fp-progress-track"><div class="fp-progress-bar" id="fp-bar-cookinggame" style="width:0%;"></div></div>
+
+                  </div>
+
+
+
+                  <div class="fingerprint-domain-item">
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:4px;">
+
+                      <span>🃏 Visual Recall (Card Match)</span>
+
+                      <span id="fp-val-cardmatch">0%</span>
+
+                    </div>
+
+                    <div class="fp-progress-track"><div class="fp-progress-bar" id="fp-bar-cardmatch" style="width:0%;"></div></div>
+
+                  </div>
+
+
+
+                  <div class="fingerprint-domain-item">
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:4px;">
+
+                      <span>🛒 Budget Math (Shopping Task)</span>
+
+                      <span id="fp-val-shoppingtask">0%</span>
+
+                    </div>
+
+                    <div class="fp-progress-track"><div class="fp-progress-bar" id="fp-bar-shoppingtask" style="width:0%;"></div></div>
+
+                  </div>
+
+
+
+                  <div class="fingerprint-domain-item">
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:4px;">
+
+                      <span>🧩 Pattern Grid (Grid Puzzle)</span>
+
+                      <span id="fp-val-gridpuzzle">0%</span>
+
+                    </div>
+
+                    <div class="fp-progress-track"><div class="fp-progress-bar" id="fp-bar-gridpuzzle" style="width:0%;"></div></div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="fingerprint-recommendations-box" style="background:#f4f9f7; padding: 0.85rem 1rem; border-radius: 6px; border-left: 4px solid var(--secondary);">
+
+                  <strong style="color:var(--primary); font-size:0.9rem;">🩺 Clinical Cognitive Assessment Summary &amp; Recommendations:</strong>
+
+                  <p id="fingerprint-clinical-summary" style="font-size:0.9rem; color:var(--text-secondary); margin: 4px 0 0 0;">
+
+                    Play tasks to calculate baseline cognitive domain strengths.
+
+                  </p>
+
+                </div>
+
+              </div>
+
+
+
+              <!-- Game Performance Grid -->
+
+              <div class="detail-summary-cards">
+
+                <!-- Digit Span Card -->
+
+                <div class="summary-stat-card">
+
+                  <div class="stat-icon">🔢</div>
+
+                  <h4>Digit Span</h4>
+
+                  <div class="stat-value" id="detail-stat-digitspan">-</div>
+
+                  <div class="stat-subtext">Max Working Memory</div>
+
+                </div>
+
+                <!-- Memory Recall Card -->
+
+                <div class="summary-stat-card">
+
+                  <div class="stat-icon">🧠</div>
+
+                  <h4>Memory Recall</h4>
+
+                  <div class="stat-value" id="detail-stat-memoryrecall">-</div>
+
+                  <div class="stat-subtext">Max Items Recalled</div>
+
+                </div>
+
+                <!-- Spatial Span Card -->
+
+                <div class="summary-stat-card">
+
+                  <div class="stat-icon">🟢</div>
+
+                  <h4>Spatial Span</h4>
+
+                  <div class="stat-value" id="detail-stat-spatialspan">-</div>
+
+                  <div class="stat-subtext">Max Block Recall</div>
+
+                </div>
+
+                <!-- Card Match Card -->
+
+                <div class="summary-stat-card">
+
+                  <div class="stat-icon">🃏</div>
+
+                  <h4>Card Match</h4>
+
+                  <div class="stat-value" id="detail-stat-cardmatch">-</div>
+
+                  <div class="stat-subtext">Max Level Cleared</div>
+
+                </div>
+
+                <!-- Odd One Out Card -->
+
+                <div class="summary-stat-card">
+
+                  <div class="stat-icon">🔍</div>
+
+                  <h4>Odd One Out</h4>
+
+                  <div class="stat-value" id="detail-stat-oddoneout">-</div>
+
+                  <div class="stat-subtext">Avg Accuracy (%)</div>
+
+                </div>
+
+                <!-- Sound Recall Card -->
+
+                <div class="summary-stat-card">
+
+                  <div class="stat-icon">🎵</div>
+
+                  <h4>Sound Recall</h4>
+
+                  <div class="stat-value" id="detail-stat-soundrecall">-</div>
+
+                  <div class="stat-subtext">Max Sound Span</div>
+
+                </div>
+
+                <!-- Cooking Game Card -->
+
+                <div class="summary-stat-card">
+
+                  <div class="stat-icon">🍳</div>
+
+                  <h4>Cooking Recipe</h4>
+
+                  <div class="stat-value" id="detail-stat-cookinggame">-</div>
+
+                  <div class="stat-subtext">Max Level Cleared</div>
+
+                </div>
+
+                <!-- Shopping Task Card -->
+
+                <div class="summary-stat-card">
+
+                  <div class="stat-icon">🛒</div>
+
+                  <h4>Shopping Task</h4>
+
+                  <div class="stat-value" id="detail-stat-shoppingtask">-</div>
+
+                  <div class="stat-subtext">Max Level Cleared</div>
+
+                </div>
+
+                <!-- Grid Puzzle Card -->
+
+                <div class="summary-stat-card">
+
+                  <div class="stat-icon">🧩</div>
+
+                  <h4>Grid Puzzle</h4>
+
+                  <div class="stat-value" id="detail-stat-gridpuzzle">-</div>
+
+                  <div class="stat-subtext">Max Level Cleared</div>
+
+                </div>
+
+              </div>
+
+
+
+              <!-- Task Data Analysis Tabs -->
+
+              <div class="detail-tabs-container">
+
+                <div class="tabs-nav">
+
+                  <button class="tab-btn active-tab" data-tab="tab-digitspan">Digit Span</button>
+
+                  <button class="tab-btn" data-tab="tab-memoryrecall">Memory Recall</button>
+
+                  <button class="tab-btn" data-tab="tab-spatialspan">Spatial Span</button>
+
+                  <button class="tab-btn" data-tab="tab-cardmatch">Card Match</button>
+
+                  <button class="tab-btn" data-tab="tab-oddoneout">Odd One Out</button>
+
+                  <button class="tab-btn" data-tab="tab-soundrecall">Sound Recall</button>
+
+                  <button class="tab-btn" data-tab="tab-cookinggame">Cooking Game</button>
+
+                  <button class="tab-btn" data-tab="tab-shoppingtask">Shopping Task</button>
+
+                  <button class="tab-btn" data-tab="tab-gridpuzzle">Grid Puzzle</button>
+
+                </div>
+
+
+
+                <div class="tabs-content-pane">
+
+                  <!-- Tab Digit Span -->
+
+                  <div id="tab-digitspan" class="tab-pane active-pane">
+
+                    <div class="pane-action-header">
+
+                      <h3>Digit Span Sequence Recall</h3>
+
+                      <button id="btn-csv-digitspan" class="btn btn-outline btn-sm">Export Digit Span CSV</button>
+
+                    </div>
+
+                    <div class="trial-charts-grid">
+
+                      <div class="chart-container" id="chart-digit-span">
+
+                        <!-- SVG chart populated by dashboard.js -->
+
+                      </div>
+
+                    </div>
+
+                    <div class="table-scroll-wrapper">
+
+                      <table class="data-table" id="table-digitspan">
+
+                        <thead>
+
+                          <tr>
+
+                            <th>Trial</th>
+
+                            <th>Direction</th>
+
+                            <th>Sequence Length</th>
+
+                            <th>Sequence Shown</th>
+
+                            <th>Sequence Entered</th>
+
+                            <th>Correct</th>
+
+                            <th>Time Elapsed</th>
+
+                          </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+
+
+                  <!-- Tab Memory Recall -->
+
+                  <div id="tab-memoryrecall" class="tab-pane">
+
+                    <div class="pane-action-header">
+
+                      <h3>Memory Recall Trials</h3>
+
+                      <button id="btn-csv-memoryrecall" class="btn btn-outline btn-sm">Export Memory Recall CSV</button>
+
+                    </div>
+
+                    <div class="trial-charts-grid">
+
+                      <div class="chart-container" id="chart-memory-recall">
+
+                        <!-- SVG chart populated by dashboard.js -->
+
+                      </div>
+
+                    </div>
+
+                    <div class="table-scroll-wrapper">
+
+                      <table class="data-table" id="table-memoryrecall">
+
+                        <thead>
+
+                          <tr>
+
+                            <th>Trial</th>
+
+                            <th>Sequence Length</th>
+
+                            <th>Presented Items</th>
+
+                            <th>Recalled Items</th>
+
+                            <th>Correct Count</th>
+
+                            <th>Correct</th>
+
+                            <th>Recall Time (s)</th>
+
+                          </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+
+
+                  <!-- Tab Spatial Span -->
+
+                  <div id="tab-spatialspan" class="tab-pane">
+
+                    <div class="pane-action-header">
+
+                      <h3>Spatial Span (Corsi Blocks)</h3>
+
+                      <button id="btn-csv-spatialspan" class="btn btn-outline btn-sm">Export Spatial Span CSV</button>
+
+                    </div>
+
+                    <div class="trial-charts-grid">
+
+                      <div class="chart-container" id="chart-spatial-span">
+
+                        <!-- SVG chart populated by dashboard.js -->
+
+                      </div>
+
+                    </div>
+
+                    <div class="table-scroll-wrapper">
+
+                      <table class="data-table" id="table-spatialspan">
+
+                        <thead>
+
+                          <tr>
+
+                            <th>Trial</th>
+
+                            <th>Sequence Length</th>
+
+                            <th>Target Coordinates</th>
+
+                            <th>Entered Coordinates</th>
+
+                            <th>Correct</th>
+
+                            <th>Avg Click RT (ms)</th>
+
+                          </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+
+
+                  <!-- Tab Card Match -->
+
+                  <div id="tab-cardmatch" class="tab-pane">
+
+                    <div class="pane-action-header">
+
+                      <h3>Card Match Rounds</h3>
+
+                      <button id="btn-csv-cardmatch" class="btn btn-outline btn-sm">Export Card Match CSV</button>
+
+                    </div>
+
+                    <div class="trial-charts-grid">
+
+                      <div class="chart-container" id="chart-card-match">
+
+                        <!-- SVG chart -->
+
+                      </div>
+
+                    </div>
+
+                    <div class="table-scroll-wrapper">
+
+                      <table class="data-table" id="table-cardmatch">
+
+                        <thead>
+
+                          <tr>
+
+                            <th>Round</th>
+
+                            <th>Grid Size</th>
+
+                            <th>Total Flips (Clicks)</th>
+
+                            <th>Solved Correctly</th>
+
+                            <th>Time Elapsed</th>
+
+                          </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+
+
+                  <!-- Tab Odd One Out -->
+
+                  <div id="tab-oddoneout" class="tab-pane">
+
+                    <div class="pane-action-header">
+
+                      <h3>Odd One Out Rounds</h3>
+
+                      <button id="btn-csv-oddoneout" class="btn btn-outline btn-sm">Export Odd One Out CSV</button>
+
+                    </div>
+
+                    <div class="trial-charts-grid">
+
+                      <div class="chart-container" id="chart-odd-one-out">
+
+                        <!-- SVG chart -->
+
+                      </div>
+
+                    </div>
+
+                    <div class="table-scroll-wrapper">
+
+                      <table class="data-table" id="table-oddoneout">
+
+                        <thead>
+
+                          <tr>
+
+                            <th>Round</th>
+
+                            <th>Category</th>
+
+                            <th>Options Shown</th>
+
+                            <th>Selected Option</th>
+
+                            <th>Correct</th>
+
+                            <th>Reaction Time</th>
+
+                          </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+
+
+                  <!-- Tab Sound Recall -->
+
+                  <div id="tab-soundrecall" class="tab-pane">
+
+                    <div class="pane-action-header">
+
+                      <h3>Sound Recall Trials</h3>
+
+                      <button id="btn-csv-soundrecall" class="btn btn-outline btn-sm">Export Sound Recall CSV</button>
+
+                    </div>
+
+                    <div class="trial-charts-grid">
+
+                      <div class="chart-container" id="chart-sound-recall">
+
+                        <!-- SVG chart -->
+
+                      </div>
+
+                    </div>
+
+                    <div class="table-scroll-wrapper">
+
+                      <table class="data-table" id="table-soundrecall">
+
+                        <thead>
+
+                          <tr>
+
+                            <th>Trial</th>
+
+                            <th>Sequence Length</th>
+
+                            <th>Sequence Played</th>
+
+                            <th>Sequence Entered</th>
+
+                            <th>Correct</th>
+
+                            <th>Time Elapsed</th>
+
+                          </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+
+
+                  <!-- Tab Cooking Game -->
+
+                  <div id="tab-cookinggame" class="tab-pane">
+
+                    <div class="pane-action-header">
+
+                      <h3>Cooking Recipe Master Trials</h3>
+
+                      <button id="btn-csv-cookinggame" class="btn btn-outline btn-sm">Export Cooking CSV</button>
+
+                    </div>
+
+                    <div class="trial-charts-grid">
+
+                      <div class="chart-container" id="chart-cooking-game">
+
+                        <!-- SVG chart -->
+
+                      </div>
+
+                    </div>
+
+                    <div class="table-scroll-wrapper">
+
+                      <table class="data-table" id="table-cookinggame">
+
+                        <thead>
+
+                          <tr>
+
+                            <th>Round</th>
+
+                            <th>Recipe Level</th>
+
+                            <th>Recipe Name</th>
+
+                            <th>Steps Count</th>
+
+                            <th>Errors Made</th>
+
+                            <th>Correct</th>
+
+                            <th>Time Elapsed</th>
+
+                          </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+
+
+                  <!-- Tab Shopping Task -->
+
+                  <div id="tab-shoppingtask" class="tab-pane">
+
+                    <div class="pane-action-header">
+
+                      <h3>Shopping Task Trials</h3>
+
+                      <button id="btn-csv-shoppingtask" class="btn btn-outline btn-sm">Export Shopping CSV</button>
+
+                    </div>
+
+                    <div class="trial-charts-grid">
+
+                      <div class="chart-container" id="chart-shopping-task">
+
+                        <!-- SVG chart -->
+
+                      </div>
+
+                    </div>
+
+                    <div class="table-scroll-wrapper">
+
+                      <table class="data-table" id="table-shoppingtask">
+
+                        <thead>
+
+                          <tr>
+
+                            <th>Round</th>
+
+                            <th>Shopping Level</th>
+
+                            <th>Items Count</th>
+
+                            <th>Expected Cost</th>
+
+                            <th>Actual Cost</th>
+
+                            <th>Budget Limit</th>
+
+                            <th>Errors Made</th>
+
+                            <th>Correct</th>
+
+                            <th>Time Elapsed</th>
+
+                          </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+
+
+                  <!-- Tab Grid Puzzle -->
+
+                  <div id="tab-gridpuzzle" class="tab-pane">
+
+                    <div class="pane-action-header">
+
+                      <h3>Grid Piece Arrangement Puzzle Trials</h3>
+
+                      <button id="btn-csv-gridpuzzle" class="btn btn-outline btn-sm">Export Grid Puzzle CSV</button>
+
+                    </div>
+
+                    <div class="table-scroll-wrapper">
+
+                      <table class="data-table" id="table-gridpuzzle">
+
+                        <thead>
+
+                          <tr>
+
+                            <th>Round</th>
+
+                            <th>Grid Size</th>
+
+                            <th>Moves Taken</th>
+
+                            <th>Errors Made</th>
+
+                            <th>Hints Used</th>
+
+                            <th>Correct</th>
+
+                            <th>Time Elapsed (s)</th>
+
+                          </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      
+
+    </main>
+
+  </div>
+
+
+
+  <!-- Dialog / Alert Overlays -->
+
+  <div id="dialog-confirm" class="dialog-overlay hidden">
+
+    <div class="dialog-card">
+
+      <h3 id="dialog-confirm-title">Are you sure?</h3>
+
+      <p id="dialog-confirm-message">This action cannot be undone.</p>
+
+      <div class="dialog-actions">
+
+        <button id="btn-dialog-cancel" class="btn btn-outline">Cancel</button>
+
+        <button id="btn-dialog-confirm" class="btn btn-danger">Confirm</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Forgot PIN / Password Reset Modal Overlay -->
+
+  <div id="dialog-forgot-password" class="dialog-overlay hidden">
+
+    <div class="dialog-card forgot-password-card">
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 0.8rem; margin-bottom: 1.2rem;">
+
+        <h3 style="margin: 0; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+
+          <span>🔑</span> <span>Reset Patient PIN / Password</span>
+
+        </h3>
+
+        <button type="button" id="btn-close-forgot-pin-modal" class="btn-text" style="font-size: 1.4rem; padding: 0 4px;" title="Close Modal">✖</button>
+
+      </div>
+
+
+
+      <p class="forgot-password-hint">
+
+        Verify identity with the <strong>Patient Name</strong> and registered <strong>Mobile Number</strong> to set a new 4-digit Quick PIN.
+
+      </p>
+
+
+
+      <form id="form-forgot-password" novalidate>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+
+          <label for="forgot-patient-name">Patient Full Name <span class="required-star">*</span></label>
+
+          <input type="text" id="forgot-patient-name" placeholder="Enter patient name (e.g. Ram Sharma)" required autocomplete="name">
+
+        </div>
+
+
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+
+          <label for="forgot-mobile-number">
+
+            Registered Mobile Number <span class="required-star">*</span>
+
+          </label>
+
+          <div style="display: flex; gap: 8px; align-items: center; margin-top: 4px;">
+
+            <input type="tel" id="forgot-mobile-number" placeholder="e.g. 9876543210" maxlength="15" required autocomplete="tel" style="flex: 1;">
+
+            <button type="button" id="btn-send-forgot-otp" class="btn btn-outline" style="white-space: nowrap; font-weight: 700; font-size: 0.88rem; padding: 0.6rem 0.9rem;">
+
+              📲 Send OTP
+
+            </button>
+
+          </div>
+
+          <span class="field-hint">Must match registered mobile number to receive OTP.</span>
+
+        </div>
+
+
+
+        <!-- Simulated SMS OTP Toast Banner -->
+
+        <div id="forgot-otp-banner" class="hidden" style="background: rgba(16,185,129,0.12); border: 1px solid #10b981; color: #065f46; padding: 10px 14px; border-radius: 8px; font-weight: 600; margin-bottom: 1rem; font-size: 0.92rem;"></div>
+
+
+
+        <!-- OTP Verification Input Group -->
+
+        <div id="group-forgot-otp" class="form-group hidden" style="margin-bottom: 1rem; background: rgba(45,106,79,0.06); padding: 12px; border-radius: 10px; border: 1px dashed var(--primary);">
+
+          <label for="forgot-otp-code" style="font-weight: 700; color: var(--primary);">Enter 4-Digit OTP Code <span class="required-star">*</span></label>
+
+          <div style="display: flex; gap: 8px; align-items: center; margin-top: 4px;">
+
+            <input type="text" id="forgot-otp-code" class="pin-large-input" maxlength="4" placeholder="••••" pattern="[0-9]{4}" autocomplete="off" style="flex: 1; letter-spacing: 6px; text-align: center; font-weight: 800; font-size: 1.3rem;">
+
+            <button type="button" id="btn-verify-forgot-otp" class="btn btn-primary" style="white-space: nowrap; font-weight: 700; padding: 0.6rem 1rem;">
+
+              ✅ Verify OTP
+
+            </button>
+
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+
+            <span id="lbl-otp-timer" style="font-size: 0.82rem; color: var(--text-secondary); font-weight: 600;"></span>
+
+            <button type="button" id="btn-resend-forgot-otp" class="btn-link-forgot hidden" style="font-size: 0.84rem; font-weight: 700; color: var(--primary);">
+
+              🔄 Resend OTP
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- NEW PIN Inputs Group (Unlocked after OTP Verification) -->
+
+        <div id="group-forgot-pins" class="hidden">
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+
+            <label for="forgot-new-pin">NEW 4-Digit Quick PIN <span class="required-star">*</span></label>
+
+            <div class="password-field-wrapper">
+
+              <input type="password" id="forgot-new-pin" class="pin-large-input" pattern="[0-9]{4}" maxlength="4" placeholder="1234" required autocomplete="off">
+
+              <button type="button" id="btn-toggle-forgot-pin-vis" class="btn-toggle-pin-vis" title="Show/Hide PIN">👁️</button>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+
+            <label for="forgot-confirm-pin">Confirm NEW 4-Digit PIN <span class="required-star">*</span></label>
+
+            <input type="password" id="forgot-confirm-pin" class="pin-large-input" pattern="[0-9]{4}" maxlength="4" placeholder="1234" required autocomplete="off">
+
+          </div>
+
+        </div>
+
+
+
+        <div id="forgot-pin-error" style="color: var(--accent-red); font-weight: 600; text-align: center; margin-bottom: 1rem; min-height: 20px; font-size: 0.9rem;"></div>
+
+        <div id="forgot-pin-success" class="hidden" style="color: var(--accent-green); font-weight: 600; text-align: center; margin-bottom: 1rem; font-size: 0.95rem;"></div>
+
+
+
+        <div class="dialog-actions" style="justify-content: flex-end; gap: 10px;">
+
+          <button type="button" id="btn-cancel-forgot-pin" class="btn btn-outline">Cancel</button>
+
+          <button type="submit" id="btn-submit-forgot-pin" class="btn btn-primary">
+
+            <span>✅ Reset PIN &amp; Log In</span>
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Edit Patient Profile Modal Overlay -->
+
+  <div id="dialog-edit-profile" class="dialog-overlay hidden">
+
+    <div class="dialog-card" style="max-width: 620px; max-height: 88vh; overflow-y: auto; text-align: left; padding: 1.5rem;">
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 0.8rem; margin-bottom: 1.2rem;">
+
+        <h3 style="margin: 0; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+
+          <span>✏️</span> <span>Edit Patient Profile</span>
+
+        </h3>
+
+        <button type="button" id="btn-close-edit-modal" class="btn-text" style="font-size: 1.4rem; padding: 0 4px;" title="Close Modal">✖</button>
+
+      </div>
+
+      
+
+      <form id="form-edit-profile">
+
+        <div class="form-row">
+
+          <div class="form-group" style="flex: 1.2;">
+
+            <label for="edit-subject-id">Patient Full Name <span class="required-star">*</span></label>
+
+            <input type="text" id="edit-subject-id" required>
+
+          </div>
+
+          <div class="form-group" style="flex: 1;">
+
+            <label for="edit-mobile">
+
+              Mobile Number <span class="required-star">*</span>
+
+            </label>
+
+            <input type="tel" id="edit-mobile" placeholder="e.g. 9876543210" maxlength="15" required>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label for="edit-age">Age (Years) <span class="required-star">*</span></label>
+
+            <input type="number" id="edit-age" min="1" max="120" required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="edit-gender">Gender <span class="required-star">*</span></label>
+
+            <select id="edit-gender" required>
+
+              <option value="Female">Female</option>
+
+              <option value="Male">Male</option>
+
+              <option value="Non-binary">Non-binary</option>
+
+              <option value="Prefer not to say">Prefer not to say</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label for="edit-language">Preferred Voice Language</label>
+
+            <select id="edit-language">
+
+              <option value="hi-IN">🇮🇳 Hindi (हिन्दी)</option>
+
+              <option value="en-US">🇬🇧 English</option>
+
+            </select>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="edit-pin">4-Digit Quick PIN (Optional)</label>
+
+            <input type="text" id="edit-pin" pattern="[0-9]{4}" maxlength="4" placeholder="Leave blank to keep current PIN">
+
+          </div>
+
+        </div>
+
+
+
+        <div class="form-group">
+
+          <label for="edit-caregiver-name">
+
+            Primary Caregiver Name <span class="required-star">*</span>
+
+          </label>
+
+          <input type="text" id="edit-caregiver-name" required placeholder="e.g. Priya Sharma">
+
+        </div>
+
+
+
+        <div class="form-group">
+
+          <label for="edit-family-cues">
+
+            Relationship &amp; Family Member Cues <span class="required-star">*</span>
+
+          </label>
+
+          <input type="text" id="edit-family-cues" required placeholder="e.g. Daughter / Son / Spouse">
+
+        </div>
+
+
+
+        <div class="form-group">
+
+          <label for="edit-morning-med">Morning Medication Schedule</label>
+
+          <input type="text" id="edit-morning-med" placeholder="e.g. 9:00 AM - Vitamins">
+
+        </div>
+
+
+
+        <div class="form-group">
+
+          <label for="edit-afternoon-routine">Afternoon Routine / Activity</label>
+
+          <input type="text" id="edit-afternoon-routine" placeholder="e.g. 4:00 PM - BP Check">
+
+        </div>
+
+
+
+        <div class="form-group">
+
+          <label for="edit-evening-med">Evening Medication Schedule</label>
+
+          <input type="text" id="edit-evening-med" placeholder="e.g. 9:00 PM - Diabetes Medicine">
+
+        </div>
+
+
+
+        <div class="form-group">
+
+          <label for="edit-notes">Clinical &amp; Baseline Observational Notes</label>
+
+          <textarea id="edit-notes" rows="2"></textarea>
+
+        </div>
+
+
+
+        <div class="dialog-actions" style="margin-top: 1.5rem; justify-content: flex-end; gap: 10px;">
+
+          <button type="button" id="btn-cancel-edit-profile" class="btn btn-outline">Cancel</button>
+
+          <button type="submit" class="btn btn-primary">💾 Save Profile Changes</button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Admin Portal Login Modal -->
+
+  <div id="dialog-admin-login" class="dialog-overlay hidden">
+
+    <div class="dialog-card" style="max-width: 440px; padding: 1.5rem; text-align: left;">
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 0.8rem; margin-bottom: 1.2rem;">
+
+        <h3 style="margin: 0; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+
+          <span>🔐</span> <span>Clinician / Admin Login</span>
+
+        </h3>
+
+        <button type="button" id="btn-close-admin-login" class="btn-text" style="font-size: 1.4rem;" title="Close Modal">✖</button>
+
+      </div>
+
+
+
+      <form id="form-admin-login">
+
+        <div class="form-group" style="margin-bottom: 1.2rem;">
+
+          <label for="admin-input-pin">Admin Password / PIN <span class="required-star">*</span></label>
+
+          <div class="password-field-wrapper">
+
+            <input type="password" id="admin-input-pin" class="pin-large-input" placeholder="Enter Admin Password" required autocomplete="off">
+
+            <button type="button" id="btn-toggle-admin-login-vis" class="btn-toggle-pin-vis" title="Show/Hide Password">👁️</button>
+
+          </div>
+
+        </div>
+
+
+
+        <div id="admin-login-error" style="color: var(--accent-red); font-weight: 600; text-align: center; margin-bottom: 1rem; min-height: 20px; font-size: 0.9rem;"></div>
+
+
+
+        <div class="dialog-actions" style="justify-content: flex-end; gap: 10px;">
+
+          <button type="button" id="btn-cancel-admin-login" class="btn btn-outline">Cancel</button>
+
+          <button type="submit" class="btn btn-primary">🔓 Unlock Admin Dashboard</button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Change Admin Password Modal -->
+
+  <div id="dialog-change-admin-password" class="dialog-overlay hidden">
+
+    <div class="dialog-card" style="max-width: 460px; padding: 1.5rem; text-align: left;">
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 0.8rem; margin-bottom: 1.2rem;">
+
+        <h3 style="margin: 0; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+
+          <span>⚙️</span> <span>Change Admin Password</span>
+
+        </h3>
+
+        <button type="button" id="btn-close-change-pass-modal" class="btn-text" style="font-size: 1.4rem;" title="Close Modal">✖</button>
+
+      </div>
+
+
+
+      <div id="admin-change-pass-notice" class="hidden" style="background: rgba(245, 158, 11, 0.14); border: 1px solid #f59e0b; color: #92400e; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; margin-bottom: 1rem;"></div>
+
+      <p id="admin-pass-target-label" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; font-weight: 600;">
+
+        Editing Password for: Master Admin
+
+      </p>
+
+
+
+      <form id="form-change-admin-password">
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+
+          <label for="pass-current">Current Admin Password <span class="required-star">*</span></label>
+
+          <input type="password" id="pass-current" required autocomplete="off">
+
+        </div>
+
+
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+
+          <label for="pass-new">NEW Admin Password (min 4 chars) <span class="required-star">*</span></label>
+
+          <input type="password" id="pass-new" minlength="4" required autocomplete="off">
+
+        </div>
+
+
+
+        <div class="form-group" style="margin-bottom: 1.2rem;">
+
+          <label for="pass-confirm">Confirm NEW Admin Password <span class="required-star">*</span></label>
+
+          <input type="password" id="pass-confirm" minlength="4" required autocomplete="off">
+
+        </div>
+
+
+
+        <div id="admin-change-pass-error" style="color: var(--accent-red); font-weight: 600; text-align: center; margin-bottom: 1rem; min-height: 20px; font-size: 0.9rem;"></div>
+
+
+
+        <div class="dialog-actions" style="justify-content: flex-end; gap: 10px;">
+
+          <button type="button" id="btn-cancel-change-pass" class="btn btn-outline">Cancel</button>
+
+          <button type="submit" class="btn btn-primary">💾 Save New Password</button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Admin: Reset Patient 4-Digit PIN Modal -->
+
+  <div id="dialog-reset-patient-pin" class="dialog-overlay hidden">
+
+    <div class="dialog-card" style="max-width: 430px; padding: 1.5rem; text-align: left;">
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 0.8rem; margin-bottom: 1rem;">
+
+        <h3 style="margin: 0; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+
+          <span>🔑</span> <span>Reset Patient PIN</span>
+
+        </h3>
+
+        <button type="button" id="btn-close-reset-patient-pin" class="btn-text" style="font-size: 1.4rem;" title="Close Modal">✖</button>
+
+      </div>
+
+      <p id="reset-patient-pin-label" style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1rem; font-weight: 600;">Patient: -</p>
+
+      <form id="form-reset-patient-pin">
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+
+          <label for="admin-reset-patient-new-pin">New 4-Digit Patient PIN <span class="required-star">*</span></label>
+
+          <input type="password" id="admin-reset-patient-new-pin" class="pin-large-input" pattern="[0-9]{4}" maxlength="4" placeholder="1234" required autocomplete="off">
+
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+
+          <label for="admin-reset-patient-confirm-pin">Confirm 4-Digit PIN <span class="required-star">*</span></label>
+
+          <input type="password" id="admin-reset-patient-confirm-pin" class="pin-large-input" pattern="[0-9]{4}" maxlength="4" placeholder="1234" required autocomplete="off">
+
+        </div>
+
+        <div id="reset-patient-pin-error" style="color: var(--accent-red); font-weight: 600; text-align: center; margin-bottom: 1rem; min-height: 20px; font-size: 0.9rem;"></div>
+
+        <div class="dialog-actions" style="justify-content: flex-end; gap: 10px;">
+
+          <button type="button" id="btn-cancel-reset-patient-pin" class="btn btn-outline">Cancel</button>
+
+          <button type="submit" class="btn btn-primary">✅ Update Patient PIN</button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Core Javascript Engines -->
+
+  <script src="database.js?v=13"></script>
+
+  <script src="voice.js?v=11"></script>
+
+  <script src="music.js?v=10"></script>
+
+  <script src="digitspan.js?v=13"></script>
+
+  <script src="spatialspan.js?v=13"></script>
+
+  <script src="memoryrecall.js?v=13"></script>
+
+  <script src="cardmatch.js?v=13"></script>
+
+  <script src="oddoneout.js?v=13"></script>
+
+  <script src="soundrecall.js?v=13"></script>
+
+  <script src="cookinggame.js?v=13"></script>
+
+  <script src="shoppingtask.js?v=13"></script>
+
+
+  <script src="gridpuzzle.js?v=13"></script>
+
+  <script src="app.js?v=14"></script>
+
+</body>
+
+</html>
+
